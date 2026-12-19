@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Doctor's Appointment</title>
+</head>
+<body>
+    <form>
+        <h1> My Doctor's Appoinment</h1>
+
+        <p>Fill in the details below to schedule your appointment!</p>
+    <fieldset>
+        <legend>Personal Details</legend> <Br>
+       <label> Your Name</label> <br> 
+       <input type="text" name="name" placeholder="Enter your name"><br><br>
+        <label> Patient ID</label><br>
+         <input type="text" name="PatientID" placeholder="Enter your ID"><br><br>
+       <label> Date of Birth</label> <br> <input type="date"><br>
+    </fieldset> <br>
+ 
+    <fieldset>
+        <legend>My Visit</legend> <br>
+       <label>Choose Your Doctor</label> <br><select name="doctor">
+            <option value="">Select Your Doctor</option>
+            <option value="Dr. Smith">Dr. Smith</option>
+            <option value="Dr. Johnson">Dr. Johnson</option>
+            <option value="Dr. Williams">Dr. Williams</option>
+        </select><br><br>
+
+        <legend> Why are you visting?</legend>
+        <input type="radio" id="reason1" Value="Checkup" name="reason">
+        <label for="reason1">Checkup</label><br>
+        <input type="radio" id="reason1" Value="fever" name="reason">
+        <label for="reason1">fever</label><br>
+        <input type="radio" id="reason1" Value="cold" name="reason">
+        <label for="reason1">cold</label><br>
+        <input type="radio" id="reason1" Value="toothache" name="reason">
+        <label for="reason1">toothache</label><br><br>
+
+        <legend> Any Notes For The Doctor ?</legend>
+        <textarea name="notes" rows="4" cols="50" placeholder="Enter any additional information for the doctor..."></textarea>
+    </fieldset><br>
+
+    <fieldset>
+        <legend>Appointment Date and Time</legend>
+        <label for="appointmentDate">Select Date:</label>
+        <input type="date" id="appointmentDate" name="appointmentDate"><br><br>
+
+        <label for="appointmentTime">Select Time:</label>
+        <input type="time" id="appointmentTime" name="appointmentTime">
+    </fieldset> <br>
+
+        <input type="submit" value="Book Your Appoinment!">
+
+
+    </form>
+
+
+</body>
+</html>

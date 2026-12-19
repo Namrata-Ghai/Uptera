@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pet Page </title>
+
+    <style>
+        
+        body{
+            background-color: #89cfd8;
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        h1{
+            top: 50px;
+        }
+        .Top-Bar{
+            background-color: #0d3446;
+            color: #fff;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            Position: Fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .list-item{
+            background-color: #ca88af;
+            color: #173821;
+            padding: 10px;
+            margin: 10px auto;
+            width: 300px;
+            border-radius: 5px;
+        }
+
+        .Special-Note{
+            position: relative;
+            left: 550px; 
+            background-color: #f39c12; 
+            color: white; 
+            padding: 10px; 
+            width: 200px; 
+            border-radius: 5px; 
+        }
+
+        .Pet-Card{
+            position: absolute; 
+            top: 420px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background-color: #3498db; 
+            color: white; 
+            padding: 20px; 
+            width: 300px; 
+            border-radius: 10px; 
+        }
+
+        .Badge{
+            position: absolute; 
+            top: 420px; 
+            right: 500px; 
+            background-color: #e74c3c; 
+            color: white; 
+            padding: 10px; 
+            border-radius: 5px; 
+        }
+
+    </style>
+</head>
+<body>
+    <div class="Top-Bar">My Pet Page- Buddy The Labrador</div>
+    <h1> Meet Buddy!</h1>
+
+
+    <h2>Static</h2>
+    <div class="list-item"> Breed: Labrador</div>
+    <div class="list-item"> Age: 2 years</div>
+    
+
+    <h2> Relative </h2>
+    <p>This Note Shifts Right From its normal Position</p>
+    <div class="Special-Note"> Pet Of The Month </div>
+
+    <h2>Absolutely</h2>
+    <p> The badge is pinned to the right corner of the card</p>
+
+
+<div class="Pet-Card">
+<p> Buddy - Labrador, 2 years old </p>
+</div>
+<div class="Badge"> Adopted</div>
+
+<h2> Sticky</h2>
+<p> Scroll down , The label locks at top </p>
+<div class="list-item">More Pets Available</div>
+<div class="list-item">Luna- poodle , 1 yr old</div>
+<div class="list-item">Max- German Shepherd, 3 yrs old</div>
+<div class="list-item">Bella- Golden Retriever, 4 yrs old</div>
+<div class="list-item">Charlie- Beagle, 2 yrs old</div>
+
+
+
+</body>
+</html>

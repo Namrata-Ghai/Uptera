@@ -1,0 +1,66 @@
+body {
+    background-color: lightblue;
+    background-image: linear-gradient(to bottom, lightblue, coral);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-origin: Arial, sans-serif;
+}
+
+.pageheader {
+    background-color: darkblue;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    background-image: linear-gradient(to right, darkblue,
+     lightblue);
+}
+
+.pageheader h1 {
+    font-size: 36px;
+    margin: 0;
+    text-align: center;
+    color: pink
+}
+
+.fact-card {
+    background-color: navyblue;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+}
+
+.fact-card h2 {
+    color: blueviolet;
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.star {
+    color: gold;
+    font-size: 24px;
+    margin-right: 5px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    animation: twinkle 2s  infinite alternate;
+    text-align: center;
+    margin: 0 auto;
+}
+
+@keyframes twinkle {
+    from{baground-color: gold;
+    }
+    to{background-color: gold;
+        box-shadow: 0 0 20px gold;
+    }
+}
+
+.footer {
+    background-color: blueviolet;
+    background-image: linear-gradient(to right, blueviolet,
+     lightblue);
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
