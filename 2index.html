@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nam's Creative Studio | Websites, Reels & Digital Marketing</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #141418;
+      --surface-hover: #1c1c22;
+      --border: #27272a;
+      --gold: #facc15;
+      --gold-dim: rgba(250, 204, 21, 0.12);
+      --gold-border: rgba(250, 204, 21, 0.35);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      border: 2px solid var(--gold-border);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+
+    .brand span {
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0b0e;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #fde047;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: var(--gold-dim);
+    }
+
+    /* 1. HERO / INTRO */
+    .hero {
+      text-align: center;
+      padding: 76px 0 60px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: #d4d4d8;
+      font-size: 1.05rem;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    /* 2. WHAT WE PROVIDE */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .service-card p {
+      color: #d4d4d8;
+      font-size: 0.92rem;
+    }
+
+    /* 3. OUR WORK */
+    /* 3. OUR WORK */
+.work-grid {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.video-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.video-card video {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+
+.video-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.carousel-wrapper {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.carousel-title {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  line-height: 0;
+}
+
+.carousel-viewport img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  display: none;
+}
+
+.carousel-viewport img.active {
+  display: block;
+}
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .carousel-btn {
+      background: var(--bg);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .carousel-btn:hover {
+      background: var(--gold-dim);
+    }
+
+    .carousel-counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* 4. PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08) 0%, #141418 100%);
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+    }
+
+    .price-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .price-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .price-amount {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .price-amount span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-features {
+      list-style: none;
+      margin: 20px 0 26px;
+      flex-grow: 1;
+    }
+
+    .price-features li {
+      font-size: 0.92rem;
+      color: #d4d4d8;
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .price-features li::before {
+      content: "✓";
+      color: var(--gold);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+
+    .pricing-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    /* 5. CONTACT */
+    .contact-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .contact-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 56px 0 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav">
+      <div class="brand">Nam's <span>Creative Studio</span></div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="https://www.instagram.com/nam.builds/" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
+        @nam.builds
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. INTRO: WHAT IT IS & HOW IT HELPS -->
+  <div class="container hero">
+    <div class="badge">Digital Creative Studio • Delhi</div>
+    <h1>Brand Your <span>Business</span> With Us</h1>
+    <p>
+      We are a creative digital studio helping local businesses and creators build a strong online presence.
+      From clean websites that bring customers directly to your WhatsApp, to eye-catching Reels, flyers, and
+      digital marketing—we help you get noticed and grow faster.
+    </p>
+    <div class="hero-points">
+      <span class="hero-pill">✓ Get found on Google</span>
+      <span class="hero-pill">✓ Stand out on Instagram</span>
+      <span class="hero-pill">✓ Turn viewers into leads</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn btn-primary">See Pricing</a>
+      <a href="#work" class="btn btn-outline">View Our Work</a>
+    </div>
+  </div>
+
+  <!-- 2. WHAT WE PROVIDE -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">What We Provide</h2>
+      <p class="section-sub">Everything your brand needs to look professional and grow online.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌐</div>
+          <h3>WEB DEVELOPMENT</h3>
+          <p>Clean, mobile-friendly 1-page websites built to help local businesses get found online.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>VISUAL CONTENT CREATION</h3>
+          <p>Professional flyers, eye-catching thumbnails, and engaging social media carousels that get noticed.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎬</div>
+          <h3>REEL &amp; VIDEO EDITING</h3>
+          <p>Engaging short-form videos for Instagram and YouTube with smooth cuts, captions, and music.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📢</div>
+          <h3>DIGITAL MARKETING</h3>
+          <p>Social media strategy, consistent posting, and audience targeting to grow your brand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OUR WORK -->
+  <section id="work">
+    <div class="container">
+      <h2 class="section-title">Our Work</h2>
+      <p class="section-sub">A look at our recent short-form edits and visual carousels.</p>
+
+      <div class="work-grid">
+        <div class="video-card">
+          <video controls playsinline preload="metadata">
+            <source src="reel1.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+          <div class="video-caption">Reel Edit Sample 01</div>
+        </div>
+
+
+      <div class="carousel-wrapper">
+        <div class="carousel-title">Visual Carousel Sample</div>
+        <div class="carousel-viewport" id="carouselViewport">
+          <img src="slide1.png" alt="Slide 1" class="active" />
+          <img src="slide2.png" alt="Slide 2" />
+          <img src="slide3.png" alt="Slide 3" />
+          <img src="slide4.png" alt="Slide 4" />
+          <img src="slide5.png" alt="Slide 5" />
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn" type="button">← Prev</button>
+          <span class="carousel-counter" id="slideCounter">1 / 5</span>
+          <button class="carousel-btn" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple Pricing</h2>
+      <p class="section-sub">Clear, beginner-friendly packages built for local businesses and creators.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div class="price-tag">Most Popular</div>
+          <h3>1-Page Website</h3>
+          <div class="price-amount">₹2,000 <span>/ website</span></div>
+          <ul class="price-features">
+            <li>Clean, mobile-friendly design</li>
+            <li>Direct Call &amp; WhatsApp buttons</li>
+            <li>Free hosted link included</li>
+            <li>Guidance to list on Google Maps &amp; Search</li>
+            <li>Ready in 2–3 days</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="width: 100%;">Get Your Website</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tag">Trial Pack</div>
+          <h3>Reel &amp; Video Editing</h3>
+          <div class="price-amount">₹2,500 <span>/ 3 Reels</span></div>
+          <ul class="price-features">
+            <li>Short-form edits for IG &amp; YouTube</li>
+            <li>Clean cuts, captions &amp; music</li>
+            <li>Fast turnaround</li>
+            <li>Optimized for engagement</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" style="width: 100%;">Book Trial Week</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tag">Full Growth</div>
+          <h3>Digital Marketing</h3>
+          <div class="price-amount">₹10,000 <span>/ month</span></div>
+          <ul class="price-features">
+            <li>Content &amp; posting strategy</li>
+            <li>Reels, flyers &amp; carousels</li>
+            <li>Local audience targeting</li>
+            <li>Monthly progress check-in</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" style="width: 100%;">Start Growing</a>
+        </div>
+      </div>
+
+      <p class="pricing-note">
+        *Optional custom domain (.in / .com) costs roughly ₹500–₹1,500/year paid directly to the domain registrar. We'll connect it for free!
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let's Work Together</h2>
+        <p>DM us on Instagram or reach out directly to get started on your project.</p>
+
+        <div class="contact-info">
+          <div class="contact-pill">📞 9821496207</div>
+          <div class="contact-pill">✉️ dptghai@gmail.com</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="https://www.instagram.com/nam.builds/" target="_blank" rel="noopener" class="btn btn-primary">
+            DM @nam.builds on Instagram
+          </a>
+          <a
+  href="https://wa.me/919284526207?text=Hi%2C%20I%27d%20like%20to%20work%20with%20you%21%20Can%20you%20please%20provide%20the%20details%20and%20pricing%3F"
+  target="_blank"
+  rel="noopener"
+  class="btn btn-outline"
+>
+  WhatsApp Us
+</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Nam's Creative Studio • Delhi, India
+  </footer>
+
+  <!-- CAROUSEL SCRIPT -->
+  <script>
+    const slides = document.querySelectorAll('#carouselViewport img');
+    const counter = document.getElementById('slideCounter');
+    let current = 0;
+
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+  </script>
+
+</body>
+</html>
